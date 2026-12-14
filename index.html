@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Manual introdutório e gratuito de indicadores de marketing: KPIs, churn, CAC, LTV, ROI, ROAS e NPS, com exercícios e calculadoras.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicadores de marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a study workbook for a future marketing manager
+   IDEA a business-school workbook laid out as a trail of stations
+   PICTURE the trail of 8 stations coloured by mastery, then each module's live calculator and régua
+   COLOUR oxford blue band, white panels, magenta for results and mastery
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT trail band on top, diagnostic, then modules with text left and calculator right; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0d1530,#e8ecf8);--soft:light-dark(#5a6482,#9aa6c6);--ox:#0b1f4b;--tint:light-dark(#f2f5fc,#0d1838);--line:light-dark(#d9dfee,#22305a);--mg:#e0115f;--panel:light-dark(#ffffff,#0f1c40);--ok:#1f9d6b;--warn:#d9890b;--bad:#d93b45;--top:#1240e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ox);background:var(--ox);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border-color:currentColor}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--mg);outline-offset:2px}
+:root[data-theme=dark] button:not(.ghost){background:#2a4aa8;border-color:#2a4aa8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button:not(.ghost){background:#2a4aa8;border-color:#2a4aa8}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ox);color:#fff}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.hero p.lead{color:#c9d3f0;max-width:62ch;margin:14px 0 0;font-size:17px}
+.trail{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.trail::before{content:"";position:absolute;left:6%;right:6%;top:27px;height:4px;background:#25407e;border-radius:4px}
+.trail li{position:relative;text-align:center}
+.trail a{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:4px;border-radius:12px}
+.dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 15px "Red Hat Display",sans-serif;border:4px solid #3c5799;background:var(--ox);color:#9fb0dd;position:relative;transition:transform .2s}
+.trail a:hover .dot{transform:scale(1.08)}
+.dot.pre{border-color:#8fb3ff;color:#fff}
+.dot.rev{border-color:#f5a524;color:#fff;background:#3a2c10}
+.dot.ok{background:var(--mg);border-color:var(--mg);color:#fff}
+.dot.next::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px dashed #fff;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.trail .nm{font-size:13px;line-height:1.25;color:#dfe6fb;max-width:11ch}
+.trail .st{font-size:13px;color:#9fb0dd}
+.herofoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;margin-top:34px;align-items:stretch}
+.big{background:#132a63;border-radius:16px;padding:20px 22px}
+.big b{display:block;font:800 clamp(40px,6vw,64px)/1 "Red Hat Display",sans-serif;color:#fff}
+.big span{color:#c9d3f0}
+.bar{height:10px;background:#25407e;border-radius:6px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mg);border-radius:6px;transition:width .4s}
+.nextc{background:#fff;color:#0d1530;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.nextc h3{font-size:24px}
+.nextc p{margin:0;color:#4a5476}
+.nextc button{align-self:flex-start;background:var(--mg);border-color:var(--mg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:#c9d3f0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:3px solid #3c5799}
+@media(max-width:760px){.trail{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.trail::before{display:none}.herofoot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <h1>Indicadores de marketing</h1>
+  <p class="lead">Indicadores, unit economics e cálculos para quem lidera marketing. Leia a sinopse, faça o diagnóstico, siga a trilha e só avance quando acertar 80% do quiz do módulo.</p>
+  <ol class="trail" id="trail"></ol>
+  <div class="legend"><span><i></i>Não iniciado</span><span><i style="border-color:#8fb3ff"></i>Diagnóstico ok, só revisar</span><span><i style="border-color:#f5a524;background:#3a2c10"></i>Precisa de reforço</span><span><i style="border-color:var(--mg);background:var(--mg)"></i>Dominado</span></div>
+  <div class="herofoot">
+   <div class="big"><b id="pct">0 de 8</b><span>módulos dominados</span><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+   <div class="nextc"><h3 id="nxT">Comece pelo diagnóstico</h3><p id="nxP">São 8 perguntas rápidas. Elas mostram o que você já domina e de onde começar.</p><button id="nxB">Fazer o diagnóstico</button></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.syn h2{font-size:clamp(30px,4vw,46px);max-width:20ch}
+.syn .intro{max-width:68ch;font-size:17px;margin:14px 0 0}
+.tl{display:flex;gap:0;margin:30px 0 8px;padding-bottom:10px;scroll-snap-type:x mandatory}
+.tl li{list-style:none;flex:0 0 172px;scroll-snap-align:start;position:relative;padding:34px 14px 0 0}
+.tl li::before{content:"";position:absolute;top:12px;left:0;right:0;height:3px;background:var(--line)}
+.tl li::after{content:"";position:absolute;top:5px;left:0;width:17px;height:17px;border-radius:50%;background:var(--mg);border:3px solid var(--bg)}
+.tl b{display:block;font:800 24px/1 "Red Hat Display",sans-serif;color:var(--ox)}
+:root[data-theme=dark] .tl b{color:#9fb6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl b{color:#9fb6ff}}
+.tl span{display:block;font-size:14px;line-height:1.35;margin-top:6px}
+.tl ol{padding:0;margin:0;display:flex}
+.tabs{display:flex;gap:8px;margin-top:26px;padding-bottom:6px}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--mg);border-color:var(--mg);color:#fff;font-weight:700}
+.chs{position:relative;display:flex;gap:18px;margin-top:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;align-items:stretch;scroll-behavior:smooth}
+.chs>.ch{flex:0 0 min(640px,88%);scroll-snap-align:start;display:flex;flex-direction:column}
+.chs .fonte{margin-top:auto}
+.chctl{display:flex;align-items:center;gap:12px;margin-top:10px}
+button:disabled{opacity:.4;cursor:default}
+.chctl span{font-weight:700;min-width:5em;text-align:center}
+.fonte{font-size:13px;color:var(--soft);margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);line-height:1.5}
+.fonte a{color:inherit}
+.ch.wide{margin-top:22px}
+.ch{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--panel)}
+.ch h3{font-size:24px;margin-bottom:4px}
+.ch .era{font-size:14px;color:var(--mg);font-weight:700;margin:0 0 10px}
+.ch h4{margin:14px 0 4px;font:700 16px "Red Hat Display",sans-serif}
+.ch p{margin:0 0 6px}
+.ch ul{margin:4px 0 0;padding-left:20px}
+.ch li{margin:3px 0}
+.sig{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:4px 0 0;padding:12px 14px;background:var(--tint);border-radius:10px;font-size:15px;line-height:1.4}
+.sig dt{font:800 15px "Red Hat Display",sans-serif;color:var(--mg)}
+.sig dd{margin:0}
+.sig i{color:var(--soft);font-style:normal}
+.ch .go{display:inline-block;margin-top:10px;color:var(--mg);font-weight:700;text-decoration:none}
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin-top:12px}
+.map div{border-radius:10px;padding:10px;color:#fff;font-size:14px;line-height:1.3}
+.map b{display:block;font:800 15px "Red Hat Display",sans-serif;margin-bottom:4px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band syn" id="sinopse">
+ <div class="wrap">
+  <h2>Sinopse: de onde vêm os números que um gestor de marketing usa</h2>
+  <p class="intro">Antes das contas, a história. Cada indicador deste manual foi criado por alguém, numa época, para resolver um problema concreto. Entender esse problema é o que faz você escolher o número certo numa reunião, e não só repetir uma fórmula. Leia em ordem: são oito capítulos, do século XIX às startups.</p>
+
+  <div class="scroll"><ol class="tl" aria-label="Linha do tempo">
+   <li><b>1898</b><span>Atenção, interesse, desejo, ação: nasce a ideia de funil (AIDA)</span></li>
+   <li><b>1914</b><span>DuPont cria a fórmula do retorno sobre investimento (ROI)</span></li>
+   <li><b>1954</b><span>Drucker populariza a gestão por objetivos</span></li>
+   <li><b>Anos 70</b><span>Intel transforma objetivos em OKRs</span></li>
+   <li><b>1981</b><span>Doran publica o método SMART</span></li>
+   <li><b>Fim dos 80</b><span>O valor do cliente ao longo do tempo (LTV) ganha forma</span></li>
+   <li><b>1992</b><span>Kaplan e Norton lançam o Balanced Scorecard</span></li>
+   <li><b>1994</b><span>Primeiros banners da web; CTR de 44%</span></li>
+   <li><b>1998</b><span>GoTo.com inventa o pagamento por clique</span></li>
+   <li><b>2000</b><span>Google lança o AdWords</span></li>
+   <li><b>2003</b><span>Reichheld apresenta o NPS</span></li>
+   <li><b>2010</b><span>Nasce o Customer Effort Score; Ries ataca as métricas de vaidade</span></li>
+   <li><b>Anos 2010</b><span>SaaS consagra LTV/CAC 3:1 e a North Star Metric</span></li>
+  </ol></div>
+
+<div class="tabs scroll" role="tablist" aria-label="Capítulos da sinopse"><button role="tab" aria-selected="true" data-i="0">1. ROI</button><button role="tab" aria-selected="false" data-i="1">2. Objetivos, SMART e OKR</button><button role="tab" aria-selected="false" data-i="2">3. KPIs e Balanced Scorecard</button><button role="tab" aria-selected="false" data-i="3">4. Funil</button><button role="tab" aria-selected="false" data-i="4">5. Mídia digital</button><button role="tab" aria-selected="false" data-i="5">6. LTV, CAC e churn</button><button role="tab" aria-selected="false" data-i="6">7. NPS e CES</button><button role="tab" aria-selected="false" data-i="7">8. Vaidade e North Star</button></div>
+  <div class="chs" id="chs" tabindex="0" aria-label="Capítulos, role para os lados">
+   <article class="ch">
+    <h3>1. Por que medir: o ROI</h3>
+    <p class="era">Indústria americana, 1914</p>
+    <h4>O que é</h4>
+    <p>Retorno sobre investimento: quanto um dinheiro aplicado devolveu, em proporção ao que foi aplicado. É a pergunta mais antiga da gestão: “valeu a pena?”.</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>ROI</dt><dd>Return On Investment <i>(retorno sobre investimento)</i></dd></dl>
+    <h4>Como surgiu</h4>
+    <p>F. Donaldson Brown entrou na DuPont em 1908 como vendedor. Em 1914, já como tesoureiro assistente, criou uma fórmula que juntava lucro, capital de giro e investimento em fábricas num único número, que chamou de “return on investment”. Mais tarde, a fórmula ficou conhecida no meio acadêmico e financeiro como Método (ou Modelo) DuPont.</p>
+    <h4>Para que foi criado</h4>
+    <p>Conglomerados com várias divisões precisavam comparar negócios de tamanhos diferentes. Lucro absoluto não permitia isso; uma taxa, sim. É a mesma lógica que vale até hoje: indicador bom é relação entre fatores, comparável.</p>
+    <p class="fonte">Fontes: <a href="https://www.hagley.org/node/452">Hagley Museum, The Father of ROI: Donaldson Brown</a></p>
+    <a class="go" href="#m-roi">Aparece no módulo ROI e LTV/CAC</a>
+   </article>
+
+   <article class="ch">
+    <h3>2. Gestão por objetivos, SMART e OKR</h3>
+    <p class="era">De 1954 a 1999</p>
+    <h4>O que é</h4>
+    <p>A ideia de que a empresa define objetivos claros, desdobra para cada área e pessoa, e acompanha o resultado. É a base do desdobramento da estratégia, explicado no módulo Do objetivo ao KPI.</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>MBO</dt><dd>Management By Objectives <i>(gestão por objetivos)</i></dd><dt>iMBO</dt><dd>Intel Management By Objectives, o nome que a Intel dava ao método</dd><dt>OKR</dt><dd>Objectives and Key Results <i>(objetivos e resultados-chave)</i></dd><dt>SMART</dt><dd>Specific, Measurable, Assignable, Realistic, Time-related <i>(específico, mensurável, atribuível, realista e com prazo)</i>. Versões posteriores trocaram o A por Achievable (atingível) e o R por Relevant (relevante)</dd></dl>
+    <h4>Como surgiu</h4>
+    <ul>
+     <li><b>MBO (1954).</b> Peter Drucker usou o termo “management by objectives” no livro <i>The Practice of Management</i>. Ele propunha alinhar metas entre gestores e equipe e julgar pelo resultado, não pela supervisão da tarefa. W. Edwards Deming foi um dos grandes críticos: via o MBO como uma tentativa de gerir sem saber o que fazer. O termo, segundo alguns historiadores, já havia sido usado antes por Alfred Sloan, da GM.</li>
+     <li><b>OKR (anos 70).</b> Andy Grove adaptou o MBO na Intel, que trocava memórias por microprocessadores e precisava de foco. Chamava de iMBO e registrou o método em <i>High Output Management</i> (1983). John Doerr aprendeu com ele e levou os OKRs ao Google em 1999.</li>
+     <li><b>SMART (1981).</b> George T. Doran publicou na <i>Management Review</i> que todo objetivo deveria ser específico, mensurável, atribuível, realista e com prazo.</li>
+    </ul>
+    <h4>Para que foi criado</h4>
+    <p>Empresas grandes perdiam a mensagem entre a diretoria e a ponta: um verdadeiro telefone sem fio. Esses métodos existem para que o objetivo de cada pessoa ainda converse com a missão.</p>
+    <p class="fonte">Fontes: <a href="https://www.entrepreneur.com/article/233669">Entrepreneur, Drucker e o MBO (1954)</a> · <a href="https://resources.rework.com/libraries/history-of-management/history-of-okrs">Rework, The History of OKRs</a> · <a href="https://oreilly.com/content/introduction-to-okrs">O’Reilly, Introduction to OKRs</a> · <a href="https://swa.co.id/swa/my-article/memahami-objectives-key-results">SWA, OKR e o nome iMBO</a> · <a href="https://www.proquest.com/docview/195598384">ProQuest, artigo sobre a origem do MBO</a> · <a href="https://www.entrepreneur.com/leadership/how-the-advice-of-the-past-can-save-us-now/233669">Entrepreneur, Drucker e Deming</a> · <a href="https://www.whatmatters.com/resources/okrs-smart-goals-difference-between">What Matters, OKRs e SMART (Doran, 1981)</a></p>
+    <a class="go" href="#m-criar">Aparece no módulo Do objetivo ao KPI</a>
+   </article>
+
+   <article class="ch">
+    <h3>3. Indicadores, KPIs e Balanced Scorecard</h3>
+    <p class="era">Anos 90</p>
+    <h4>O que é</h4>
+    <p>Indicador de desempenho é qualquer medida de como algo está indo. KPI é o indicador promovido a “chave” porque acompanha a estratégia. A hierarquia dado, informação e indicador, usada pela Fundação Nacional da Qualidade, explica como se chega a ele.</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>KPI</dt><dd>Key Performance Indicator <i>(indicador-chave de desempenho)</i></dd><dt>HBR</dt><dd>Harvard Business Review, revista de gestão da Universidade Harvard</dd></dl>
+    <h4>Como surgiu</h4>
+    <p>Em 1992, Robert Kaplan (Harvard) e David Norton publicaram na <i>Harvard Business Review</i> o Balanced Scorecard, depois de um ano estudando 12 empresas. A frase de abertura virou mantra: “o que você mede é o que você obtém”. A proposta era equilibrar números financeiros com três outras perspectivas: clientes, processos internos e aprendizado e crescimento.</p>
+    <h4>Para que foi criado</h4>
+    <p>Indicadores financeiros mostram o passado. Kaplan e Norton queriam medir também o que gera o resultado futuro. É a origem da divisão entre indicador de resultado (efeito) e de esforço (causa) usada neste manual.</p>
+    <p class="fonte">Fontes: <a href="https://fenix.iseg.ulisboa.pt/downloadFile/281608120752631/Kaplan%20%20Norton%20(1992).PDF">Kaplan e Norton, The Balanced Scorecard, HBR 1992</a> · <a href="https://core.ac.uk/works/2625327">Kaplan, Conceptual Foundations of the Balanced Scorecard</a> · <a href="https://www.techtarget.com/searchbusinessanalytics/definition/performance-scorecard">TechTarget, Balanced scorecard</a></p>
+    <a class="go" href="#m-kpis">Aparece no módulo Indicadores e KPIs</a>
+   </article>
+
+   <article class="ch">
+    <h3>4. O funil: do anúncio impresso à conversão</h3>
+    <p class="era">De 1898 à web</p>
+    <h4>O que é</h4>
+    <p>O funil descreve o caminho do cliente da atenção até a compra. Cada etapa perde gente, e cada perda vira uma taxa: CTR, conversão, abandono de carrinho.</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>AIDA</dt><dd>Attention, Interest, Desire, Action <i>(atenção, interesse, desejo, ação)</i></dd><dt>CTR</dt><dd>Click-Through Rate <i>(taxa de cliques)</i></dd></dl>
+    <h4>Como surgiu</h4>
+    <p>O modelo AIDA (atenção, interesse, desejo, ação) é atribuído ao publicitário E. St. Elmo Lewis, por volta de 1898. A atribuição vem de um livro de 1925 de Edward Strong e hoje é contestada: um estudo de 2024 não achou prova de que Lewis tenha formulado o modelo. O nome AIDA só se firmou no início dos anos 1920.</p>
+    <h4>Para que foi criado</h4>
+    <p>Para ensinar vendedores e redatores a conduzir a pessoa etapa por etapa. No marketing de gestão, ele serve para achar onde está o gargalo: anúncio, página, oferta ou checkout.</p>
+    <p class="fonte">Fontes: <a href="https://www.ebsco.com/research-starters/marketing/aida-model">EBSCO, AIDA model</a> · <a href="https://www.thehartford.com/business-insurance/strategy/aida/marketing-funnel">The Hartford, The Marketing Funnel</a> · <a href="https://resources.rework.com/de/libraries/history-of-sales/history-of-the-aida-model">Rework, história do modelo AIDA</a> · <a href="https://www.jstage.jst.go.jp/article/jmhr/3/2/3_150/_article/-char/en">Iwamoto, The origin of AIDA, Japan Marketing History Review, 2024</a></p>
+    <a class="go" href="#m-midia">Aparece no módulo Mídia e funil</a>
+   </article>
+
+   <article class="ch">
+    <h3>5. Mídia digital: CPM, CTR, CPC e ROAS</h3>
+    <p class="era">1994 a 2002</p>
+    <h4>O que é</h4>
+    <p>Métricas de custo e resposta de anúncios: custo por mil impressões, taxa de clique, custo por clique, custo por aquisição e retorno sobre o gasto em anúncios.</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>CPM</dt><dd>Cost Per Mille <i>(custo por mil impressões)</i>. Mille é “mil” em latim; por isso é M e não T de thousand</dd><dt>CTR</dt><dd>Click-Through Rate <i>(taxa de cliques)</i>: cliques ÷ impressões</dd><dt>CPC</dt><dd>Cost Per Click <i>(custo por clique)</i>: investimento ÷ cliques</dd><dt>PPC</dt><dd>Pay Per Click <i>(pagamento por clique)</i>, o modelo de cobrança; CPC é o valor pago em cada clique</dd><dt>CPA</dt><dd>Cost Per Action ou Cost Per Acquisition <i>(custo por ação ou por aquisição)</i>: investimento ÷ conversões</dd><dt>ROAS</dt><dd>Return On Ad Spend <i>(retorno sobre o investimento em anúncios)</i>: receita ÷ mídia</dd></dl>
+    <h4>Como surgiu</h4>
+    <ul>
+     <li><b>CPM</b> vem da mídia impressa e de TV: o anunciante paga pela audiência.</li>
+     <li><b>CTR (1994).</b> Em 27 de outubro de 1994, a HotWired, braço online da revista Wired, publicou os primeiros banners, entre eles um da AT&amp;T. O anunciante pagava um valor fixo pelo espaço durante um período, bem diferente do pagamento por clique de hoje. O banner da AT&amp;T teve cerca de 44% de cliques; hoje banners ficam perto de 0,1%.</li>
+     <li><b>CPC (1998).</b> A GoTo.com, de Bill Gross, criou o leilão de palavras-chave em que o anunciante só paga quando alguém clica. Virou Overture e foi comprada pelo Yahoo.</li>
+     <li><b>AdWords (2000).</b> O Google lançou o seu sistema vendendo por impressão e só depois adotou o custo por clique, que fez o produto explodir.</li>
+    </ul>
+    <h4>Para que foi criado</h4>
+    <p>Para responder à frase atribuída ao varejista John Wanamaker: “metade da minha verba de publicidade é desperdiçada; o problema é que não sei qual metade”. O digital tornou cada clique contável. O ROAS é a consequência: receita dividida pela mídia.</p>
+    <p class="fonte">Fontes: <a href="https://digiday.com/media/history-of-the-banner-ad/">Digiday, How the banner ad was born</a> · <a href="https://blog.hubspot.com/marketing/history-of-online-advertising">HubSpot, History of online advertising</a> · <a href="https://resources.rework.com/libraries/history-of-internet/history-of-online-advertising">Rework, History of online advertising</a> · <a href="https://www.mediavine.com/?p=7235">Mediavine, CTR atual de banners</a> · <a href="https://thehistoryoftheweb.com/goto-forgotten-search-engine/">The History of the Web, GoTo</a> · <a href="https://searchengineland.com/2000-in-review-adwords-launches-yahoo-partners-with-google-34831">Search Engine Land, AdWords em 2000</a> · <a href="https://www1.udel.edu/alex/online/search3.html">Universidade de Delaware, Wanamaker e a GoTo</a></p>
+    <a class="go" href="#m-midia">Aparece no módulo Mídia e funil</a>
+   </article>
+
+   <article class="ch">
+    <h3>6. O cliente como ativo: LTV, CAC e churn</h3>
+    <p class="era">Dos anos 80 ao SaaS</p>
+    <h4>O que é</h4>
+    <p>A mudança de olhar da venda isolada para o relacionamento: quanto custa trazer um cliente (CAC), quanto ele vale ao longo do tempo (LTV) e quantos vão embora (churn).</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>CAC</dt><dd>Customer Acquisition Cost <i>(custo de aquisição de cliente)</i></dd><dt>LTV</dt><dd>Lifetime Value <i>(valor do tempo de vida do cliente)</i>. Também aparece como CLV ou CLTV, Customer Lifetime Value</dd><dt>Churn</dt><dd>Não é sigla: palavra inglesa usada para a taxa de cancelamento ou de perda de clientes</dd><dt>SaaS</dt><dd>Software as a Service <i>(software como serviço)</i>, vendido por assinatura</dd></dl>
+    <h4>Como surgiu</h4>
+    <ul>
+     <li><b>LTV.</b> Veio do marketing direto dos anos 70 e 80 (mala direta, catálogos, televendas), que já sabia quanto cada cliente rendia. O conceito ganhou forma no fim dos anos 80, quando o marketing de relacionamento passou a substituir o transacional. Em 1998, Berger e Nasr publicaram os modelos matemáticos que viraram referência.</li>
+     <li><b>Churn.</b> O termo ganhou força nas telefônicas, nas TVs por assinatura e depois no software por assinatura.</li>
+     <li><b>LTV/CAC 3:1.</b> David Skok, investidor da Matrix Partners, popularizou essa referência no artigo <i>SaaS Metrics 2.0</i>, a partir de empresas SaaS maduras.</li>
+    </ul>
+    <h4>Para que foi criado</h4>
+    <p>Para responder se o dinheiro investido em aquisição se paga. Por isso CAC sozinho não diz nada: ele precisa do LTV e do churn ao lado. É a lógica do caso integrador, no fim deste manual.</p>
+    <p class="fonte">Fontes: <a href="https://builtin.com/articles/customer-lifetime-value">Built In, história do CLV</a> · <a href="https://subscription.packtpub.com/book/data/9781839217074/6/ch06lvl1sec69/calculating-the-customer-lifetime-value">Packt, Calculating the customer lifetime value</a> · <a href="https://dev.to/dipti26810/customer-lifetime-value-clv-origins-importance-models-and-real-life-applications-4f95">DEV, origens do CLV</a> · <a href="https://www.fool.com/terms/c/churn-rate">The Motley Fool, Churn rate</a> · <a href="https://search.worldcat.org/title/5153177992">Berger e Nasr, Journal of Interactive Marketing, 1998</a> · <a href="https://technav.ieee.org/topic/churn/">IEEE TechNav, Churn</a> · <a href="https://resources.rework.com/pt/libraries/pipeline-management/ltv-cac-ratio">Rework, razão LTV:CAC (David Skok)</a></p>
+    <a class="go" href="#m-churn">Aparece em Crescimento e churn, CAC, LTV e ROI</a>
+   </article>
+
+   <article class="ch">
+    <h3>7. Experiência: CSAT, NPS e CES</h3>
+    <p class="era">De 2003 a 2010</p>
+    <h4>O que é</h4>
+    <p>Métricas que tentam medir, antes do churn acontecer, se o cliente está satisfeito, se recomendaria a marca e se foi fácil resolver o que precisava.</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>CSAT</dt><dd>Customer Satisfaction Score <i>(índice de satisfação do cliente)</i></dd><dt>NPS</dt><dd>Net Promoter Score <i>(índice líquido de promotores)</i></dd><dt>CES</dt><dd>Customer Effort Score <i>(índice de esforço do cliente)</i></dd><dt>CEB</dt><dd>Corporate Executive Board, empresa de pesquisa e consultoria, hoje parte do Gartner</dd></dl>
+    <h4>Como surgiu</h4>
+    <ul>
+     <li><b>CSAT</b> é a pesquisa de satisfação clássica, sobre uma interação específica.</li>
+     <li><b>NPS (2003).</b> Fred Reichheld, consultor da Bain, publicou na <i>Harvard Business Review</i> de dezembro de 2003 o artigo “The One Number You Need to Grow”. A tese era trocar questionários longos por uma pergunta só: você recomendaria? Hoje é usado por cerca de dois terços das mil maiores empresas dos EUA.</li>
+     <li><b>CES (2010).</b> Matthew Dixon, Karen Freeman e Nicholas Toman, da CEB, publicaram “Stop Trying to Delight Your Customers” na HBR. A pesquisa dizia que encantar o cliente fidelizava menos do que reduzir o esforço dele para resolver um problema.</li>
+    </ul>
+    <h4>Para que foi criado</h4>
+    <p>Para ligar experiência a crescimento. Pesquisas antigas eram complexas e ninguém na diretoria lia. Um número simples, comparável entre empresas, mudou isso. O risco é tratá-lo como verdade absoluta: o porquê está nos comentários.</p>
+    <p class="fonte">Fontes: <a href="https://nps.bain.com/about/history-of-net-promoter/">Bain, The History of Net Promoter</a> · <a href="https://www.bain.com/insights/the-ultimate-question-2/">Bain, The Ultimate Question 2.0</a> · <a href="https://static0.twilio.com/docs/glossary/what-is-net-promoter-score">Twilio, History of the Net Promoter Score</a> · <a href="https://fortune.com/longform/net-promoter-score-fortune-500-customer-satisfaction-metric/">Fortune, The simple metric that’s taking over big business</a> · <a href="https://www.ibm.com/think/topics/customer-effort-score">IBM, Customer effort score</a> · <a href="https://store.hbr.org/product/stop-trying-to-delight-your-customers/R1007L">HBR Store, Stop Trying to Delight Your Customers (2010)</a></p>
+    <a class="go" href="#m-nps">Aparece no módulo Satisfação e retenção</a>
+   </article>
+
+   <article class="ch">
+    <h3>8. A era das startups: vaidade e North Star</h3>
+    <p class="era">Anos 2010</p>
+    <h4>O que é</h4>
+    <p>Métrica de vaidade é o número que impressiona mas não orienta decisão. North Star é o oposto: o único número que melhor resume o valor que o produto entrega e que alinha todos os times.</p>
+    <h4>Siglas</h4>
+    <dl class="sig"><dt>NSM</dt><dd>North Star Metric <i>(métrica estrela-guia, a “estrela do norte” que orienta todos)</i></dd><dt>Vanity metrics</dt><dd>Não é sigla: métricas de vaidade</dd></dl>
+    <h4>Como surgiu</h4>
+    <p>Eric Ries usou o termo “vanity metrics” em 2010, num texto para o site da HBR, e o consagrou no livro <i>The Lean Startup</i> (2011). Ele contrapunha métricas de vaidade, como visualizações e cadastros, a métricas acionáveis, que mostram causa e efeito. Sean Ellis, coautor de <i>Hacking Growth</i>, difundiu a North Star Metric a partir do que observava em empresas como Facebook e LinkedIn. Exemplos clássicos: noites reservadas no Airbnb e usuários ativos por dia no Facebook.</p>
+    <h4>Para que foi criado</h4>
+    <p>Startups se enganavam comemorando crescimento de audiência sem receita. Esses conceitos forçam a pergunta que todo gestor deve fazer: esse número muda alguma decisão?</p>
+    <p class="fonte">Fontes: <a href="https://vator.tv/n/dcb">Vator, Eric Ries, Beware of vanity metrics (2010)</a> · <a href="https://www.mountaingoatsoftware.com/agile/are-vanity-metrics-really-all-that-bad">Mountain Goat Software, vaidade x acionável</a> · <a href="https://seanellis.substack.com/p/omtm-vs-nsm-why-you-need-both-to">Sean Ellis, OMTM vs. NSM</a> · <a href="https://www.rock.so/blog/vanity-metrics">Rock, exemplos de North Star (Airbnb, Facebook)</a></p>
+    <a class="go" href="#m-kpis">Aparece no módulo Indicadores e KPIs</a>
+   </article>
+
+  </div>
+  <div class="chctl"><button class="ghost" id="chPrev" aria-label="Capítulo anterior">← Anterior</button><span id="chc">1 de 8</span><button id="chNext" aria-label="Próximo capítulo">Próximo →</button></div>
+   <article class="ch wide">
+    <h3>Como tudo se conecta</h3>
+    <p>Na prática de um gestor, essas peças formam uma única cadeia. A estratégia define o que importa, os KPIs medem, o funil e a mídia trazem clientes, a economia por cliente diz se compensa, e a experiência diz se eles ficam.</p>
+    <div class="map">
+     <div style="background:#0b1f4b"><b>Estratégia</b>MBO, OKR, SMART</div>
+     <div style="background:#1a3577"><b>KPIs</b>Balanced Scorecard, resultado e esforço</div>
+     <div style="background:#2a4aa8"><b>Funil e mídia</b>AIDA, CTR, CPC, ROAS</div>
+     <div style="background:#7a2f8a"><b>Economia do cliente</b>CAC, LTV, payback</div>
+     <div style="background:#b0175a"><b>Retenção</b>Churn, NPS, CES</div>
+     <div style="background:#e0115f"><b>Resultado</b>ROI, LTV/CAC</div>
+    </div>
+    <div class="act"><button id="toDiag">Entendi a base, ir para o diagnóstico</button></div>
+   </article>
+ </div>
+</section>
+
+<style>
+.diag{background:var(--tint)}
+.diag h2{font-size:clamp(28px,3.4vw,38px)}
+.calm{max-width:68ch;margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--panel);border-left:5px solid var(--mg);font-size:17px}
+.diag .sub{color:var(--soft);margin:8px 0 22px;max-width:62ch}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.q p{margin:0 0 10px;font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--tint)}
+.opt input{margin-top:5px;accent-color:var(--mg);width:18px;height:18px;flex:none}
+.opt.right{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.exp{margin:10px 0 0;font-size:15px;padding:10px 12px;border-left:4px solid var(--soft);background:var(--tint);border-radius:0 8px 8px 0}
+.exp.r{border-color:var(--ok)}.exp.w{border-color:var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.res{font-weight:700}
+@media(max-width:760px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band diag" id="diagnostico">
+ <div class="wrap">
+  <h2>Diagnóstico inicial</h2>
+  <p class="calm">Não se preocupe em não saber ou não lembrar as respostas. Este diagnóstico não é uma prova: serve apenas para ter uma noção do seu conhecimento atual e saber por onde começar. Se não souber, marque a opção que parecer mais provável e siga.</p>
+  <p class="sub">Uma pergunta por módulo. Acertou, o módulo vira “só revisar”. Errou, ele entra como reforço e a trilha começa por ele.</p>
+  <div id="diagBox"></div>
+ </div>
+</section>
+
+<style>
+.nav{position:relative;border-bottom:1px solid var(--line);background:var(--bg)}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:100%}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap}
+.nav a:hover{border-color:var(--mg)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}
+</style>
+<nav class="nav" aria-label="Módulos"><div class="scroll" id="navx"></div></nav>
+
+<style>
+.mod:nth-of-type(even){background:var(--tint)}
+.mh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;margin-bottom:24px}
+.mh h2{font-size:clamp(30px,4vw,44px)}
+.lvl{font-size:14px;color:var(--soft);font-weight:500}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--soft)}
+.pill.ok{background:var(--mg);border-color:var(--mg);color:#fff}
+.pill.rev{border-color:var(--warn);color:var(--warn)}
+.pill.pre{border-color:#5b7fe0;color:#5b7fe0}
+.mg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.txt h3{font-size:19px;margin:22px 0 6px}
+.txt h3:first-child{margin-top:0}
+.txt p{margin:0 0 6px;max-width:66ch}
+.txt ul{margin:4px 0 0;padding-left:20px;max-width:66ch}
+.txt li{margin:4px 0}
+.fx{background:var(--ox);color:#fff;border-radius:12px;padding:14px 16px;font:500 15px/1.6 "Red Hat Text",sans-serif}
+.fx div{padding:3px 0;border-bottom:1px solid #22396f}
+.fx div:last-child{border:0}
+.fx b{color:#ff8ab5}
+.ex{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel)}
+.sp{border-left:4px solid var(--mg)}
+.side{display:flex;flex-direction:column;gap:16px}
+@media(min-width:900px){.side{position:sticky;top:72px}}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pan h3{font-size:19px;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.fields input{font:16px "Red Hat Text",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));grid-auto-rows:1fr;gap:10px;margin-top:16px}
+.out{background:var(--tint);border-radius:10px;padding:10px 12px}
+.out span{display:block;font-size:13px;color:var(--soft)}
+.out b{font:800 clamp(22px,2.6vw,28px)/1.1 "Red Hat Display",sans-serif;white-space:nowrap}
+.out.main b{color:var(--mg)}
+.reg{margin-top:16px}
+.reg h4{margin:0 0 8px;font:700 15px "Red Hat Display",sans-serif}
+.rbar{display:flex;height:16px;border-radius:8px;overflow:hidden;position:relative}
+.rbar i{display:block;height:100%}
+.rlab{display:flex;font-size:12.5px;margin-top:6px;line-height:1.25}
+.rlab span{padding-right:4px;color:var(--soft)}
+.rtrack{position:relative;height:22px}
+.mk{position:absolute;top:2px;transform:translateX(-50%);font-size:18px;line-height:1;color:var(--ink)}
+.rnow{margin:8px 0 0;font-size:15px}
+.src{font-size:13px;color:var(--soft);margin:8px 0 0}
+.c-bad{background:var(--bad)}.c-warn{background:var(--warn)}.c-ok{background:var(--ok)}.c-top{background:var(--top)}.c-gray{background:#7c88a8}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.step{border-radius:12px;padding:12px 14px;color:#fff}
+.step small{display:block;font-size:13px;opacity:.85}
+.step b{font:800 20px "Red Hat Display",sans-serif}
+.casc{display:flex;flex-direction:column;gap:6px}
+.casc div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:15px}
+.casc small{display:block;color:var(--soft);font-size:13px}
+.quiz{margin-top:30px}
+.quiz h3{font-size:24px;margin-bottom:4px}
+.quiz .sub{color:var(--soft);margin:0 0 14px}
+.rev{margin-top:18px;border:2px solid var(--warn);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.rev.win{border-color:var(--mg)}
+.rev h4{margin:0 0 8px;font:800 20px "Red Hat Display",sans-serif}
+.xq{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.xrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.xrow input{font:16px "Red Hat Text",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:11em}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="mods"></main>
+
+<style>
+.case{background:var(--ox);color:#fff}
+.case h2{font-size:clamp(28px,3.6vw,40px);max-width:22ch}
+.case p{color:#c9d3f0;max-width:66ch}
+.tbl{width:100%;border-collapse:collapse;margin-top:18px;background:#fff;color:#0d1530;border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid #e3e8f4;font-size:15px}
+.tbl th{background:#eef2fb;font-family:"Red Hat Display",sans-serif}
+.tbl td.n{text-align:right;white-space:nowrap;font-weight:700}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:10px}
+.cgrid ul{margin:0;padding-left:20px;color:#dfe6fb}
+.cgrid li{margin:6px 0}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.foot{font-size:14px;color:var(--soft)}
+.foot h2{font-size:24px;color:var(--ink);margin-bottom:10px}
+.foot ul{padding-left:18px;columns:2;column-gap:32px}
+.foot li{margin:4px 0;break-inside:avoid}
+.foot a{color:inherit}
+@media(max-width:700px){.foot ul{columns:1}}
+</style>
+<section class="band case" id="caso">
+ <div class="wrap">
+  <h2>Caso integrador: tudo junto num só número</h2>
+  <p>Um exemplo de streaming de filmes e séries, com assinatura mensal. É assim que os indicadores conversam numa reunião de diretoria.</p>
+  <div class="cgrid">
+   <div class="scroll"><table class="tbl stack">
+    <thead><tr><th>Indicador</th><th>Conta</th><th>Resultado</th></tr></thead>
+    <tbody>
+     <tr><td>Crescimento (jan)</td><td>200 novos ÷ 1.000 na base</td><td class="n">20%</td></tr>
+     <tr><td>Churn (jan)</td><td>100 saídas ÷ 1.000 na base</td><td class="n">10%</td></tr>
+     <tr><td>CAC</td><td>R$ 500.000 ÷ 2.500 assinantes no ano</td><td class="n">R$ 200</td></tr>
+     <tr><td>LTV</td><td>R$ 50 por mês × 5 meses</td><td class="n">R$ 250</td></tr>
+     <tr><td>ROI por assinante</td><td>(250 − 200) ÷ 200</td><td class="n">25%</td></tr>
+     <tr><td>LTV/CAC</td><td>250 ÷ 200</td><td class="n">1,25</td></tr>
+    </tbody>
+   </table></div>
+   <div>
+    <h3 style="font-size:22px;margin-bottom:10px">Leitura de gestor</h3>
+    <ul>
+     <li>A base cresce: entra o dobro do que sai.</li>
+     <li>O ROI é positivo, mas LTV/CAC de 1,25 está na faixa apertada. Sobra pouco para pagar conteúdo, equipe e operação.</li>
+     <li>Alavanca 1: permanência. Com churn de 10%, o assinante fica cerca de 10 meses no máximo; o LTV real de 5 meses indica cancelamento cedo. Ação: onboarding e benefício no 2º mês.</li>
+     <li>Alavanca 2: CAC. Cortar o canal mais caro e levar o CAC a R$ 120 elevaria o LTV/CAC para 2,1.</li>
+     <li>Meta proposta: LTV/CAC acima de 3 em 12 meses, com payback abaixo de 6 meses.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <p id="saveNote">Seu progresso fica salvo neste navegador.</p>
+  <button class="ghost" id="resetAll">Zerar meu progresso e começar de novo</button>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:0}):'-';
+const brl=(n,d=2)=>Number.isFinite(n)?'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'-';
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const num=s=>{s=String(s).trim().replace(/\s|R\$|%/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)};
+
+const REG={
+ churn:{t:'Churn mensal em assinaturas B2C (streaming, clubes de assinatura, apps)',min:0,max:12,u:'%',segs:[[3,'Excelente','c-top'],[5,'Bom','c-ok'],[8,'Atenção','c-warn'],[12,'Ruim','c-bad']],src:'Assinaturas B2C bem geridas ficam perto de 4 a 5% ao mês; a mediana de SaaS é 4,79% (Recurly). Em B2B, abaixo de 1% ao mês é excelente.'},
+ payback:{t:'Payback do CAC (meses)',min:0,max:30,u:' meses',segs:[[7,'Excelente','c-top'],[12,'Bom','c-ok'],[18,'Atenção','c-warn'],[30,'Ruim','c-bad']],src:'As melhores empresas SaaS recuperam o CAC em 5 a 7 meses; a meta comum é até 12; a média SaaS foi 18 meses em 2024 (Benchmarkit). Em assinatura B2C barata, até 1 mês é considerado ótimo.'},
+ ltvcac:{t:'LTV/CAC',min:0,max:7,u:'x',segs:[[1,'Prejuízo','c-bad'],[3,'Apertado','c-warn'],[5,'Saudável','c-ok'],[7,'Pode investir mais','c-gray']],src:'Abaixo de 1, cada cliente dá prejuízo; 3:1 é a referência clássica (David Skok); acima de 5, a empresa pode estar investindo pouco em crescimento. O ideal é calcular com LTV de margem.'},
+ roas:{t:'ROAS em Meta Ads (e-commerce)',min:0,max:8,u:'x',segs:[[1.8,'Fraco','c-bad'],[2.55,'Abaixo da mediana','c-warn'],[3.9,'Bom','c-ok'],[8,'Excelente','c-top']],src:'Mediana de 2,55 no Meta, metade do meio entre 1,82 e 3,87; no Google Ads a mediana sobe para 4,28 (Top Growth Marketing, 2025 e 2026). Bom ou ruim depende da margem: compare com o ROAS de equilíbrio.'},
+ conv:{t:'Conversão de e-commerce (pedidos ÷ visitas)',min:0,max:6,u:'%',segs:[[1,'Fraca','c-bad'],[2,'Na média','c-warn'],[3.2,'Boa','c-ok'],[6,'Excelente','c-top']],src:'Média de 1,4% nas lojas Shopify; acima de 3,2% está entre as 20% melhores e 4,7% entre as 10% melhores (Littledata). Abandono de carrinho no Brasil gira em 82% (E-Commerce Radar).'},
+ nps:{t:'Zonas do NPS',min:-100,max:100,u:'',segs:[[0,'Crítica','c-bad'],[50,'Aperfeiçoamento','c-warn'],[75,'Qualidade','c-ok'],[100,'Excelência','c-top']],src:'Zonas usadas no Brasil: crítica de −100 a 0, aperfeiçoamento de 0 a 50, qualidade de 50 a 75 e excelência de 75 a 100 (QuestionPro).'}
+};
+
+const M=[
+{id:'kpis',t:'Indicadores e KPIs',lv:'Fundamentos',
+ oq:'Indicador mede o desempenho de algo: um processo, um negócio, uma pessoa. KPI é o indicador-chave, ou seja, os poucos indicadores ligados à estratégia. Uma empresa em expansão tem como KPI o crescimento da base; uma focada em atendimento, a satisfação dos clientes. Métrica é qualquer número; KPI é a métrica promovida porque acompanha um objetivo central.',
+ fx:['<b>Dado</b>: um número isolado, o tijolo. Ex.: uma nota fiscal.','<b>Informação</b>: conjunto de dados, a parede. Ex.: faturamento do mês.','<b>Indicador</b>: relação entre fatores, o cômodo. Ex.: faturamento do mês ÷ mês anterior − 1.','<b>Taxa</b>: mesma grandeza em cima e embaixo, vira %. <b>Índice</b>: grandezas diferentes, como R$ por vendedor.'],
+ rs:'Empresa A fatura R$ 5 milhões por ano e B fatura R$ 100 milhões. Comparar faturamento não diz nada. A passou de 5 para 5,25 milhões: 5,25 ÷ 5 − 1 = 5%. B passou de 100 para 106: 6%. Com a taxa, as duas ficam comparáveis.',
+ sp:'Numa fábrica de móveis, seguidores e curtidas são métricas de vaidade: impressionam, mas não mostram receita. Se a estratégia é crescer com lojistas revendedores, os KPIs são taxa de recompra dos lojistas e receita média por loja. Uma North Star possível: pedidos entregues e montados no prazo.',
+ ap:['Pergunte: esse número muda alguma decisão? Se não, é métrica de apoio ou vaidade.','Indicador de resultado mede o efeito depois de um tempo (pedidos novos por mês). Indicador de esforço mede a causa, antes (orçamentos enviados por semana, visitas com projeto 3D).','Para cada KPI de resultado, defina um ou mais de esforço.','Resultado e esforço são relativos: atendimento é esforço para a experiência do cliente, que é esforço para crescer vendas.'],
+ vis:'ladder',
+ qz:[['Faturamento mensal de R$ 800 mil é um(a):',['Dado','Informação','Indicador','KPI, sempre'],1,'É a soma de vários dados (notas fiscais). Vira indicador quando você relaciona com outro fator, como o mês anterior.'],
+ ['Faturamento por vendedor é:',['Uma taxa','Um índice','Um dado','Uma métrica de vaidade'],1,'Reais divididos por pessoas: grandezas diferentes geram um índice, não uma taxa percentual.'],
+ ['Para um e-commerce de móveis, qual é métrica de vaidade?',['Visualizações de vídeos curtos','Taxa de conversão','Ticket médio','Taxa de recompra'],0,'Views curtas não mostram receita nem lucro. As outras três se ligam a venda.'],
+ ['Meta: reduzir cancelamento de assinantes de um streaming. Qual é indicador de esforço?',['Churn mensal','% de inadimplentes contatados em até 48 h','Receita total','NPS anual'],1,'Churn e receita medem o resultado. O contato em 48 h é uma ação que você controla e que causa o resultado.'],
+ ['O que transforma um indicador em KPI?',['Ser fácil de medir','Estar ligado à estratégia do negócio','Ter uma meta alta','Aparecer no dashboard'],1,'“Chave” quer dizer relevante para a estratégia. Facilidade e visibilidade não bastam.']],
+ recap:'Revise a escada dado → informação → indicador e a diferença entre resultado (efeito) e esforço (causa).'},
+{id:'criar',t:'Do objetivo ao KPI',lv:'Fundamentos',
+ oq:'Antes de criar um KPI, defina o que é chave. O caminho é um desdobramento: missão (razão de existir) e valores (no que a empresa acredita) levam à visão (onde quer chegar), que vira estratégia, depois iniciativas por área e, por fim, o objetivo de cada pessoa. O erro clássico é o telefone sem fio: a mensagem se perde no meio e o objetivo do colaborador foge da estratégia.',
+ fx:['<b>7 critérios</b>: relevante, representativo e preciso, confiável (fonte e método), acessível, simples de comunicar, estável (você controla a alavanca), atual.','<b>Técnica 1</b>, relação entre fatores: custo ÷ produto, receita ÷ colaborador.','<b>Técnica 2</b>, comparativo: com o histórico (crescimento), entre segmentos (share de uma loja), com o mercado (market share).','<b>Técnica 3</b>, nível desejado: % de casos acima de um padrão, como % de notas 9 ou 10.'],
+ rs:'Marca de calçados casuais com a visão de ser a nº 1 no Brasil. Estratégia: crescimento lucrativo → crescimento de vendas → experiência do cliente → atendimento. Objetivo de um atendente: melhor experiência em cada contato. KPI de resultado: % de clientes que dão nota 9 ou 10. KPIs de esforço: % que diz que o problema foi resolvido e tempo médio de resolução. Por que não a média? Um atendente que tira sempre 5 e outro que alterna 0 e 10 têm a mesma média, e nenhum entrega excelência.',
+ sp:'Objetivo de uma loja de móveis: vender mais na loja física. KPI de resultado: conversão de visitantes em pedidos. Esforços: orçamentos enviados em até 24 horas e % de atendimentos com projeto do ambiente em 3D. Chuva e feriado mexem no fluxo da loja, mas não são alavanca de ninguém, então não viram KPI.',
+ ap:['Monte a árvore: objetivo no topo, KPI de resultado, KPIs de esforço embaixo.','Passe cada KPI pelos 7 critérios antes de levar à diretoria.','Defina metas com os envolvidos usando SMART: específica, mensurável, atingível, relevante e com prazo.','Corte métricas que não ajudam quem vai ler o relatório.'],
+ vis:'casc',
+ qz:[['A ordem correta do desdobramento é:',['Missão e valores → visão → estratégia → iniciativas → objetivos individuais','Objetivos individuais → estratégia → visão → missão','Estratégia → missão → iniciativas → visão','Visão → objetivos individuais → missão → estratégia'],0,'Parte da razão de existir e desce até a tarefa de cada pessoa.'],
+ ['Vendas de guarda-chuva sobem com chuva. Por que “dias de chuva” é um mau KPI?',['Não é estável: ninguém controla','Não é atual','Não é acessível','Não é simples'],0,'Um bom KPI depende de alavancas que o time consegue mexer.'],
+ ['Atendente A: notas 0, 10, 0, 10. Atendente B: 5, 5, 5, 5. Melhor KPI para excelência?',['Média das notas','% de notas 9 ou 10','Soma das notas','Nota mais alta'],1,'Os dois têm média 5. O % no nível desejado mostra que nenhum entrega excelência de forma consistente.'],
+ ['Faturamento da empresa ÷ faturamento do mercado usa qual técnica?',['Comparativo de mercado (market share)','Nível desejado','Dado bruto','Indicador de esforço'],0,'Comparar com o mercado gera o market share.'],
+ ['Um KPI que depende de uma pesquisa cara, feita uma vez por ano, falha principalmente em:',['Ser acessível e atual','Ser relevante','Ser simples','Ser representativo'],0,'Dado caro e raro não sustenta acompanhamento no dia a dia.']],
+ recap:'Revise os 7 critérios e por que o % no nível desejado é melhor que a média quando a meta é excelência.'},
+{id:'churn',t:'Crescimento e churn',lv:'Cálculos',
+ oq:'Taxa de crescimento é o % de clientes que entraram no período sobre a base do início. Churn é o % que saiu, sobre a mesma base inicial. Retenção é 100% menos o churn. Juntas, mostram se a base cresce ou encolhe.',
+ fx:['<b>Crescimento</b> = entradas ÷ base inicial × 100','<b>Churn</b> = saídas ÷ base inicial × 100','<b>Crescimento líquido</b> = crescimento − churn','<b>Churn anual</b> = 1 − (1 − churn mensal)<sup>12</sup>'],
+ rs:'Streaming com 1.000 clientes em 1º de janeiro: entraram 200 e saíram 100 no mês. Crescimento = 200 ÷ 1.000 = 20%. Churn = 100 ÷ 1.000 = 10%. Saldo de 10 pontos positivos. Em fevereiro a base inicial passa a ser 1.100.',
+ sp:'Streaming de filmes e séries com 20.000 assinantes em 1º de março: entraram 1.400 e cancelaram 1.000. Crescimento de 7%, churn de 5%. Parece pouco, mas 5% ao mês corrói 46% da base em um ano. O churn costuma disparar quando acaba uma série de sucesso e quando termina o período de teste grátis: compare com o mesmo mês do ano anterior.',
+ ap:['Use sempre a base do início do período.','Escolha um período (mês, semestre, ano) e mantenha nas comparações.','Separe churn voluntário (cancelou) de involuntário (pagamento falhou): cada um pede uma ação.','Um pico de vendas pode esconder churn alto se os novos cancelam logo. Acompanhe por safra (coorte).'],
+ calc:{f:[['b','Base no início',20000],['e','Entradas no período',1400],['s','Saídas no período',1000]],run:v=>{const g=v.e/v.b*100,c=v.s/v.b*100,a=(1-Math.pow(1-c/100,12))*100;return{o:[['Churn',fmt(c)+'%',1],['Crescimento',fmt(g)+'%'],['Líquido',(g-c>=0?'+':'')+fmt(g-c)+' p.p.'],['Churn anual equivalente',fmt(a)+'%']],r:['churn',c]}}},
+ gen:()=>{const b=rnd(10,60)*100,s=Math.round(b*rnd(2,11)/100);return{q:`Base de ${fmt(b,0)} clientes no início do mês. Saíram ${fmt(s,0)}. Qual o churn do mês, em %?`,a:s/b*100,sol:`${fmt(s,0)} ÷ ${fmt(b,0)} × 100 = ${fmt(s/b*100,2)}%`}},
+ qz:[['Base de 2.000, entraram 300, saíram 160. Qual o churn?',['8%','7,5%','5,3%','14%'],0,'160 ÷ 2.000 = 8%. A base é sempre a do início do período.'],
+ ['No mesmo caso, qual o crescimento líquido?',['7 pontos','23 pontos','15 pontos','8 pontos'],0,'Crescimento 300 ÷ 2.000 = 15%. Menos churn de 8% = 7 pontos.'],
+ ['Churn mensal de 3% equivale a quanto ao ano?',['Cerca de 31%','36%','3%','12%'],0,'O churn se compõe: 1 − 0,97<sup>12</sup> ≈ 30,6%. Não é 3 × 12.'],
+ ['Para calcular o churn de abril, qual base usar?',['A base de 1º de abril','A base de 30 de abril','A média do trimestre','Só os clientes novos de abril'],0,'Sempre o começo do período analisado.'],
+ ['As vendas subiram 40%, mas os novos clientes cancelam rápido. O que fazer?',['Analisar por safra (coorte)','Comemorar o crescimento','Dobrar a verba de mídia','Parar de medir churn'],0,'Olhar cada safra mostra se o crescimento é real ou se a base está vazando.']]},
+{id:'cac',t:'CAC e payback',lv:'Cálculos',
+ oq:'O custo de aquisição de cliente diz quanto custa, em média, conquistar cada cliente novo. Entra tudo o que serve para adquirir: mídia e campanhas, salários do time de marketing e comercial, comissões, ferramentas, descontos de entrada, viagens e eventos de venda.',
+ fx:['<b>CAC</b> = custos totais de aquisição no período ÷ clientes novos no período','<b>Payback</b> (meses) = CAC ÷ (receita mensal por cliente × margem bruta)'],
+ rs:'Streaming gastou R$ 500.000 no ano e conquistou 2.500 clientes. CAC = 500.000 ÷ 2.500 = R$ 200. Com mensalidade de R$ 50 e margem de 60%, cada cliente devolve R$ 30 por mês: payback de 200 ÷ 30 ≈ 6,7 meses.',
+ sp:'Campanha de um streaming: R$ 60 mil em mídia, R$ 25 mil de equipe, R$ 10 mil de CRM e R$ 15 mil em desconto no primeiro mês, total de R$ 110 mil. Entraram 1.100 assinantes: CAC de R$ 100. Plano de R$ 39,90 com margem de 70% deixa R$ 27,93 por mês: payback de 3,6 meses. Se o assinante médio fica 8 meses, a conta fecha.',
+ ap:['Erro comum: contar só mídia. Isso é CPA de mídia, não CAC completo. Apresente os dois e diga qual é qual.','Calcule o CAC por canal: a média esconde canais caros.','Leia sempre junto com LTV e payback. CAC baixo com cliente que sai em um mês é prejuízo.','Use o mesmo período para custos e para clientes.'],
+ calc:{f:[['m','Mídia (R$)',60000],['q','Equipe (R$)',25000],['t','Ferramentas (R$)',10000],['x','Outros: descontos, eventos (R$)',15000],['n','Clientes novos',1100],['r','Receita mensal por cliente (R$)',39.9],['g','Margem bruta (%)',70]],run:v=>{const tot=v.m+v.q+v.t+v.x,c=tot/v.n,p=c/(v.r*v.g/100);return{o:[['CAC',brl(c),1],['Payback',fmt(p)+' meses'],['Custo total',brl(tot,0)],['CPA só de mídia',brl(v.m/v.n)]],r:['payback',p]}}},
+ gen:()=>{const c=rnd(20,200)*1000,n=rnd(2,20)*50;return{q:`Custos de aquisição de ${brl(c,0)} no trimestre e ${fmt(n,0)} clientes novos. Qual o CAC, em R$?`,a:c/n,sol:`${brl(c,0)} ÷ ${fmt(n,0)} = ${brl(c/n)}`}},
+ qz:[['R$ 90.000 de custos de aquisição e 600 clientes novos. CAC?',['R$ 150','R$ 600','R$ 90','R$ 1.500'],0,'90.000 ÷ 600 = R$ 150.'],
+ ['O que NÃO entra no CAC?',['Servidor que entrega o produto aos clientes atuais','Comissão de vendas','Salário do time de marketing','Desconto de primeira compra'],0,'Custo de servir quem já é cliente é custo operacional, não de aquisição.'],
+ ['CAC de R$ 120, mensalidade de R$ 40, margem de 50%. Payback?',['6 meses','3 meses','2,4 meses','12 meses'],0,'O cliente deixa R$ 20 de margem por mês: 120 ÷ 20 = 6 meses.'],
+ ['Você somou só mídia paga e dividiu pelos clientes. Isso é:',['Um CPA de mídia, que subestima o CAC','O CAC completo','O LTV','O ROAS'],0,'Faltam salários, comissões, ferramentas e descontos.'],
+ ['Por que calcular o CAC por canal?',['A média esconde canais caros e baratos','Porque o CAC médio é proibido','Para aumentar o LTV','Porque payback não existe por canal'],0,'Só por canal você descobre onde cortar e onde investir mais.']]},
+{id:'ltv',t:'LTV',lv:'Cálculos',
+ oq:'Lifetime value é a receita, ou melhor ainda, o lucro que um cliente gera durante todo o tempo em que é cliente. Sozinho não diz se é bom ou ruim: ganha sentido quando comparado ao CAC.',
+ fx:['<b>LTV</b> = ticket médio × compras por período × nº de períodos','<b>Assinatura</b>: mensalidade × meses de permanência','<b>Atalho</b>: permanência média ≈ 1 ÷ churn mensal','<b>LTV de margem</b> = LTV × margem bruta (o certo para comparar com CAC)'],
+ rs:'Streaming: R$ 50 por mês × 5 meses = R$ 250. Varejo: ticket de R$ 120 × 3 compras por ano × 4 anos = R$ 1.440.',
+ sp:'Loja de móveis: ticket médio de R$ 2.400. Móvel é compra de baixa frequência: o cliente volta quando troca o sofá, monta o quarto do filho ou muda de casa. Digamos 1 compra a cada 3 anos, por 4 ciclos (12 anos de relacionamento). LTV de R$ 9.600. Com margem de 35%, o LTV de margem é R$ 3.360. É esse o número que você compara com o CAC.',
+ ap:['Prefira o LTV de margem; o de receita infla o resultado.','Churn de 5% ao mês significa permanência média de cerca de 20 meses.','Para subir o LTV: ticket (venda de ambientes completos, garantia estendida), frequência (novas coleções, contato quando o cliente muda de casa) ou permanência (menos churn).','Calcule por segmento: quem compra a casa toda e quem compra só uma cadeira têm LTVs muito diferentes.'],
+ calc:{f:[['t','Ticket médio (R$)',2400],['c','Compras por período',1],['p','Nº de períodos',4],['g','Margem bruta (%)',35]],run:v=>{const l=v.t*v.c*v.p;return{o:[['LTV de margem',brl(l*v.g/100,0),1],['LTV de receita',brl(l,0)],['Receita por período',brl(v.t*v.c,0)]],r:null}}},
+ nore:'O LTV não tem régua isolada: R$ 3.360 é ótimo se o CAC é R$ 500 e péssimo se é R$ 4.000. Leve o número para a calculadora de LTV/CAC no próximo módulo.',
+ gen:()=>{const m=rnd(15,90),ch=[2,4,5,8,10][rnd(0,4)];return{q:`Plano de ${brl(m,0)} por mês e churn mensal de ${ch}%. Qual o LTV de receita aproximado, em R$?`,a:m*100/ch,sol:`Permanência ≈ 1 ÷ ${ch}% = ${fmt(100/ch)} meses. ${brl(m,0)} × ${fmt(100/ch)} = ${brl(m*100/ch)}`}},
+ qz:[['Mensalidade de R$ 30, cliente fica 10 meses. LTV de receita?',['R$ 300','R$ 3.000','R$ 40','R$ 30'],0,'30 × 10 = R$ 300.'],
+ ['Churn mensal de 4%. Permanência média aproximada?',['25 meses','4 meses','48 meses','12 meses'],0,'1 ÷ 0,04 = 25 meses.'],
+ ['Ticket R$ 100, 4 compras por ano, 3 anos, margem de 50%. LTV de margem?',['R$ 600','R$ 1.200','R$ 150','R$ 300'],0,'Receita: 100 × 4 × 3 = R$ 1.200. Margem de 50% = R$ 600.'],
+ ['Por que comparar o CAC com o LTV de margem?',['Porque o CAC é custo e precisa ser coberto pelo lucro do cliente','Porque o LTV de receita é sempre menor','Porque a margem não muda nada','Porque o CAC já inclui a margem'],0,'Receita não paga custo; margem paga.'],
+ ['Qual ação NÃO aumenta o LTV?',['Aumentar a verba de mídia de aquisição','Vender upgrade de plano','Reduzir o churn','Aumentar a frequência de compra'],0,'Mais verba traz mais clientes (mexe no volume e no CAC), não aumenta o valor de cada um.']]},
+{id:'roi',t:'ROI e LTV/CAC',lv:'Cálculos',
+ oq:'O ROI do cliente mostra quanto ele devolve acima do que custou para ser conquistado. A razão LTV/CAC mostra quantas vezes o valor do cliente cobre o custo de aquisição. As duas olham a mesma relação de ângulos diferentes.',
+ fx:['<b>ROI</b> = (LTV − CAC) ÷ CAC × 100','<b>LTV/CAC</b> = LTV ÷ CAC','<b>Regra</b>: LTV e CAC do mesmo período e na mesma proporção'],
+ rs:'Streaming: LTV de R$ 250 e CAC de R$ 200. ROI = 50 ÷ 200 = 25%. LTV/CAC = 1,25. O ROI é positivo, mas na régua de LTV/CAC está apertado: sobra pouco para pagar a operação.',
+ sp:'Parceria com uma construtora: a loja investiu R$ 300 mil em estande no plantão de vendas e condições especiais para quem comprou apartamento novo. Conquistou 200 clientes com LTV de margem de R$ 4.500. CAC de R$ 1.500, valor gerado de R$ 900 mil. ROI de 200% e LTV/CAC de 3. Argumento forte para repetir a parceria no próximo lançamento.',
+ ap:['ROI positivo não basta: confira em que faixa da régua de LTV/CAC você está.','LTV/CAC acima de 5 por muito tempo pode indicar que a empresa investe pouco em crescer.','Leve o payback junto: 3:1 em 6 meses é muito diferente de 3:1 em 36 meses.','Para melhorar: reduzir o CAC (canais e conversão) ou subir o LTV (ticket e retenção).'],
+ calc:{f:[['l','LTV de margem (R$)',4500],['c','CAC (R$)',1500]],run:v=>{const r=(v.l-v.c)/v.c*100,x=v.l/v.c;return{o:[['LTV/CAC',fmt(x,2)+'x',1],['ROI do cliente',fmt(r,0)+'%'],['Lucro por cliente',brl(v.l-v.c,0)]],r:['ltvcac',x]}}},
+ gen:()=>{const l=rnd(15,90)*10,c=rnd(5,40)*10;return{q:`LTV de ${brl(l,0)} e CAC de ${brl(c,0)}. Qual o ROI do cliente, em %?`,a:(l-c)/c*100,sol:`(${fmt(l,0)} − ${fmt(c,0)}) ÷ ${fmt(c,0)} × 100 = ${fmt((l-c)/c*100,1)}%`}},
+ qz:[['LTV de R$ 600 e CAC de R$ 200. ROI?',['200%','300%','3%','66%'],0,'(600 − 200) ÷ 200 = 2, ou seja, 200%.'],
+ ['No mesmo caso, LTV/CAC?',['3','2','4','0,33'],0,'600 ÷ 200 = 3. Faixa saudável.'],
+ ['LTV/CAC de 0,8 significa que:',['Cada cliente dá prejuízo','A empresa está ótima','O payback é curto','O churn é zero'],0,'O cliente devolve menos do que custou.'],
+ ['LTV/CAC de 9 por vários trimestres sugere:',['Pode estar investindo pouco em aquisição','Prejuízo','CAC alto demais','Erro de cálculo, sempre'],0,'Há margem para gastar mais e crescer mais rápido mantendo a saúde.'],
+ ['LTV de 5 anos de receita contra CAC só de mídia de um mês. Qual o problema?',['Períodos e proporções diferentes distorcem o ROI','Nenhum','O LTV deveria ser de 1 mês sempre','O CAC deveria ser de 5 anos de mídia'],0,'Compare grandezas equivalentes: LTV de margem e CAC completo do mesmo período.']]},
+{id:'midia',t:'Mídia e funil',lv:'Operação',
+ oq:'Métricas do caminho até a venda: quem viu, clicou, deixou contato, comprou e quanto voltou. Aqui o objetivo é saber ler e cobrar esses números como gestor, não operar a campanha.',
+ fx:['<b>CTR</b> = cliques ÷ impressões · <b>CPC</b> = investimento ÷ cliques','<b>CPM</b> = investimento ÷ impressões × 1.000 · <b>CPL</b> = investimento ÷ leads','<b>CPA</b> = investimento ÷ conversões · <b>Conversão</b> = pedidos ÷ visitas','<b>ROAS</b> = receita ÷ investimento · <b>ROAS de equilíbrio</b> = 1 ÷ margem'],
+ rs:'R$ 10.000 em mídia, 500 mil impressões, 5.000 cliques, 100 vendas e R$ 32.000 de receita. CTR de 1%, CPC de R$ 2, CPM de R$ 20, CPA de R$ 100, ROAS de 3,2. Com margem de 40%, o equilíbrio é 2,5: a campanha se paga e sobra.',
+ sp:'Black Friday de sofás: ROAS de 2 parece bom. Mas com margem de 35%, o equilíbrio é 2,86. Cada R$ 1 investido volta R$ 2 de receita e só R$ 0,70 de margem: a campanha perde dinheiro. ROAS sem margem engana.',
+ ap:['Antes de elogiar um ROAS, pergunte a margem.','ROAS mede só mídia; CAC e ROI olham o custo completo.','CTR alto com conversão baixa aponta para página, oferta ou checkout, não para o anúncio.','Abandono de carrinho alto: custos inesperados, como frete, são a causa mais citada.'],
+ calc:{f:[['i','Investimento em mídia (R$)',10000],['r','Receita atribuída (R$)',32000],['g','Margem bruta (%)',40],['v','Visitas na loja',8000],['p','Pedidos',100]],run:v=>{const ro=v.r/v.i,be=100/v.g,lc=v.r*v.g/100-v.i;return{o:[['ROAS',fmt(ro,2)+'x',1],['ROAS de equilíbrio',fmt(be,2)+'x'],['Resultado de margem',brl(lc,0)],['Conversão',fmt(v.p/v.v*100,2)+'%']],r:['roas',ro],r2:['conv',v.p/v.v*100]}}},
+ gen:()=>{if(Math.random()<.5){const i=rnd(2,30)*1000,r=rnd(10,60)/10;return{q:`Investimento de ${brl(i,0)} e receita de ${brl(i*r,0)}. Qual o ROAS?`,a:r,sol:`${fmt(i*r,0)} ÷ ${fmt(i,0)} = ${fmt(r,2)}`}}const g=[20,25,30,40,50][rnd(0,4)];return{q:`Margem bruta de ${g}%. Qual o ROAS de equilíbrio?`,a:100/g,sol:`1 ÷ ${g}% = ${fmt(100/g,2)}`}},
+ qz:[['R$ 5.000 investidos e R$ 15.000 de receita. ROAS?',['3','0,33','15','10'],0,'15.000 ÷ 5.000 = 3.'],
+ ['Margem bruta de 25%. ROAS de equilíbrio?',['4','2,5','0,25','25'],0,'1 ÷ 0,25 = 4. Abaixo disso a campanha perde dinheiro.'],
+ ['CTR alto, conversão muito baixa. Onde investigar primeiro?',['Página, oferta e checkout','No criativo do anúncio','Na segmentação de público','No CPM'],0,'O anúncio já faz clicar. O problema está depois do clique.'],
+ ['R$ 2.000 investidos geraram 400 leads. CPL?',['R$ 5','R$ 0,20','R$ 400','R$ 50'],0,'2.000 ÷ 400 = R$ 5.'],
+ ['Qual a diferença entre ROAS e ROI?',['ROAS é receita sobre mídia; ROI é lucro sobre o custo total','São a mesma coisa','ROI ignora custos','ROAS inclui salários'],0,'Por isso um ROAS bonito pode esconder ROI negativo.']]},
+{id:'nps',t:'Satisfação e retenção',lv:'Operação',
+ oq:'Métricas de experiência explicam o churn antes que ele aconteça. NPS mede a chance de recomendação. CSAT mede a satisfação com uma interação. CES mede o esforço para resolver algo. FCR é o % resolvido no primeiro contato. TTV é o tempo até o cliente ver valor.',
+ fx:['<b>NPS</b> = % promotores (9 e 10) − % detratores (0 a 6)','Neutros (7 e 8) só entram no total','<b>CSAT</b> = respostas satisfeitas ÷ total de respostas','<b>FCR</b> = resolvidos no 1º contato ÷ total de chamados'],
+ rs:'200 respostas: 110 promotores, 60 neutros e 30 detratores. NPS = 55% − 15% = 40. Zona de aperfeiçoamento.',
+ sp:'Pesquisa com clientes 7 dias após a entrega: 1.000 respostas, 420 promotores, 330 neutros, 250 detratores. NPS = 42 − 25 = 17. Leia os comentários dos detratores: se o tema é atraso na entrega ou montagem mal feita, a ação é de logística e operação, não de comunicação.',
+ ap:['O NPS dá o número; o porquê está nos comentários (dado qualitativo).','Cruze NPS com churn: detratores devem cancelar mais. Se não, revise a pesquisa.','No atendimento, prefira % de notas 9 ou 10 e FCR a uma média geral.','Menos esforço (CES baixo) costuma significar mais lealdade.'],
+ calc:{f:[['p','Promotores (9 e 10)',420],['n','Neutros (7 e 8)',330],['d','Detratores (0 a 6)',250]],run:v=>{const t=v.p+v.n+v.d,s=(v.p-v.d)/t*100;return{o:[['NPS',fmt(s,0),1],['% promotores',fmt(v.p/t*100)+'%'],['% detratores',fmt(v.d/t*100)+'%']],r:['nps',s]}}},
+ gen:()=>{const p=rnd(40,140),d=rnd(10,190-p),n=200-p-d;return{q:`200 respostas: ${p} promotores, ${n} neutros e ${d} detratores. Qual o NPS?`,a:(p-d)/2,sol:`${fmt(p/2)}% − ${fmt(d/2)}% = ${fmt((p-d)/2)}`}},
+ qz:[['50 promotores, 30 neutros e 20 detratores. NPS?',['30','50','70','20'],0,'50% − 20% = 30.'],
+ ['Quem é classificado como detrator?',['Notas de 0 a 6','Notas de 0 a 4','Notas 7 e 8','Quem não respondeu'],0,'Detratores: 0 a 6. Neutros: 7 e 8. Promotores: 9 e 10.'],
+ ['NPS de 62 está em qual zona?',['Qualidade','Excelência','Aperfeiçoamento','Crítica'],0,'Qualidade vai de 50 a 75.'],
+ ['Qual métrica mede a satisfação com uma interação específica?',['CSAT','NPS','LTV','Churn'],0,'O CSAT é de curto prazo, ligado a um contato ou compra.'],
+ ['Por que os neutros importam, se ficam fora da subtração?',['Entram no total, diluem os % e são os mais fáceis de virar promotores ou ir para a concorrência','Não importam','Contam como promotores','Contam como detratores'],0,'Mover neutros para 9 e 10 é muitas vezes a forma mais rápida de subir o NPS.']]}
+];
+
+const DQ=[['kpis','Fábrica de móveis cuja estratégia é crescer com lojistas revendedores. Qual é KPI, e não só métrica?',['Seguidores no Instagram','Taxa de recompra dos lojistas','Curtidas por post','Visualizações de vídeo'],1],
+['criar','“Ligações de retenção feitas por semana” é um indicador de:',['Resultado','Esforço','Vaidade','Mercado'],1],
+['churn','Base de 5.000 no início do mês, 250 saídas. Churn?',['5%','2,5%','20%','0,5%'],0],
+['cac','R$ 40.000 de custo de aquisição, 400 clientes novos. CAC?',['R$ 100','R$ 400','R$ 10','R$ 1.000'],0],
+['ltv','Plano de R$ 20 por mês, permanência de 12 meses. LTV de receita?',['R$ 240','R$ 32','R$ 120','R$ 2.400'],0],
+['roi','LTV de R$ 300 e CAC de R$ 100. LTV/CAC?',['3','2','200','0,33'],0],
+['midia','Investiu R$ 1.000 em mídia e gerou R$ 4.000 de receita. ROAS?',['4','0,25','3','40'],0],
+['nps','60% de promotores e 25% de detratores. NPS?',['35','85','60','15'],0]];
+
+let S={diag:null,mods:{},up:0};
+try{const r=JSON.parse(localStorage.getItem('indicadoresMkt1')||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
+let db=null,uid=null,dbReady=false,tm=null;
+const save=()=>{S.up=Date.now();try{localStorage.setItem('indicadoresMkt1',JSON.stringify(S))}catch(e){}};
+
+const status=id=>{const m=S.mods[id];if(m&&m.ok)return'ok';if(m&&m.tries)return'rev';if(S.diag)return S.diag[id]?'pre':'rev';return'new'};
+const LBL={ok:'Dominado',rev:'Reforço',pre:'Só revisar',new:'Não iniciado'};
+const nextMod=()=>{if(!S.diag)return null;return M.find(m=>status(m.id)==='rev')||M.find(m=>status(m.id)!=='ok')||null};
+
+function renderTop(){
+ const nx=nextMod();
+ $('#trail').innerHTML=M.map((m,i)=>{const s=status(m.id);return`<li><a href="#m-${m.id}"><span class="dot ${s}${nx&&nx.id===m.id?' next':''}">${s==='ok'?'✓':i+1}</span><span class="nm">${m.t}</span><span class="st">${LBL[s]}</span></a></li>`}).join('');
+ const k=M.filter(m=>status(m.id)==='ok').length;
+ $('#pct').textContent=k+' de 8';$('#pbar').style.width=k/8*100+'%';
+ const T=$('#nxT'),P=$('#nxP'),B=$('#nxB');
+ if(!S.diag){T.textContent='Comece pela sinopse';P.textContent='Oito capítulos curtos sobre como cada indicador nasceu e para que serve. Depois, 8 perguntas de diagnóstico montam sua trilha.';B.textContent='Ler a sinopse';B.onclick=()=>$('#sinopse').scrollIntoView()}
+ else if(nx){const s=status(nx.id);T.textContent='Próximo passo: '+nx.t;P.textContent=s==='rev'?'Você errou este ponto no diagnóstico ou no quiz. Estude o módulo e refaça o quiz.':'Seu diagnóstico foi bom aqui. Faça uma leitura rápida e confirme no quiz.';B.textContent='Ir para o módulo';B.onclick=()=>$('#m-'+nx.id).scrollIntoView()}
+ else{T.textContent='Trilha completa';P.textContent='Você dominou os 8 módulos. Use as calculadoras com números reais de vagas e cases que for apresentar.';B.textContent='Ver o caso integrador';B.onclick=()=>$('#caso').scrollIntoView()}
+ M.forEach(m=>{const p=document.getElementById('pill-'+m.id);if(p){const s=status(m.id);p.className='pill '+s;p.textContent=LBL[s]}});
+}
+
+const qHTML=(name,q,opts,order)=>`<div class="q" data-q="${name}"><p>${q}</p>${order.map(j=>`<label class="opt"><input type="radio" name="${name}" value="${j}"><span>${opts[j]}</span></label>`).join('')}</div>`;
+const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=name=>{const c=document.querySelector(`input[name="${name}"]:checked`);return c?+c.value:null};
+const mark=(name,ans,exp)=>{const box=document.querySelector(`[data-q="${name}"]`);const v=pick(name);box.querySelectorAll('.opt').forEach(o=>{const x=+o.querySelector('input').value;o.classList.toggle('right',x===ans);o.classList.toggle('wrong',x===v&&v!==ans)});box.querySelector('.exp')?.remove();if(exp)box.insertAdjacentHTML('beforeend',`<p class="exp ${v===ans?'r':'w'}">${v===ans?'Certo. ':'Resposta: '+''}${exp}</p>`);return v===ans};
+
+function renderDiag(){
+ const b=$('#diagBox');
+ if(S.diag){const k=Object.values(S.diag).filter(Boolean).length,nx=nextMod();b.innerHTML=`<div class="q"><p>Você acertou ${k} de 8.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px">${M.map(m=>`<span class="pill ${S.diag[m.id]?'pre':'rev'}">${m.t}: ${S.diag[m.id]?'ok':'reforço'}</span>`).join('')}</div><div class="act"><button id="dGo">${nx?'Começar por '+nx.t:'Ver trilha'}</button><button class="ghost" id="dRe">Refazer diagnóstico</button></div></div>`;
+  $('#dGo').onclick=()=>{const n=nextMod();(n?$('#m-'+n.id):$('#caso')).scrollIntoView()};$('#dRe').onclick=()=>{S.diag=null;save();renderAll()};return}
+ b.innerHTML=`<div class="qgrid">${DQ.map((d,i)=>qHTML('d'+i,d[1],d[2],d[2].map((_,j)=>j))).join('')}</div><div class="act"><button id="dSend">Ver minha trilha</button><span class="res" id="dMsg"></span></div>`;
+ $('#dSend').onclick=()=>{if(DQ.some((_,i)=>pick('d'+i)===null)){$('#dMsg').textContent='Responda as 8 perguntas.';return}const r={};DQ.forEach((d,i)=>r[d[0]]=pick('d'+i)===d[3]);S.diag=r;save();renderAll();$('#diagnostico').scrollIntoView()};
+}
+
+const regHTML=(key,val)=>{const R=REG[key],span=R.max-R.min;let prev=R.min;const segs=R.segs.map(s=>{const w=(s[0]-prev)/span*100;const o={w,l:s[1],c:s[2],from:prev,to:s[0]};prev=s[0];return o});const pos=Math.max(0,Math.min(100,(val-R.min)/span*100));const seg=segs.find(s=>val<=s.to)||segs[segs.length-1];const u=R.u;return`<div class="reg"><h4>Régua: ${R.t}</h4><div class="rtrack"><span class="mk" style="left:${pos}%">▼</span></div><div class="rbar">${segs.map(s=>`<i class="${s.c}" style="width:${s.w}%"></i>`).join('')}</div><div class="rlab">${segs.map(s=>`<span style="width:${s.w}%">${s.l}<br>${s.to===R.max?'> '+fmt(s.from,2):'até '+fmt(s.to,2)}${u}</span>`).join('')}</div><p class="rnow">Seu número: <b>${fmt(val,2)}${u}</b>, faixa <b>${seg.l.toLowerCase()}</b>.</p><p class="src">${R.src}</p></div>`};
+
+function visHTML(m){
+ if(m.vis==='ladder')return`<div class="pan"><h3>Do tijolo ao cômodo</h3><div class="ladder"><div class="step" style="background:#5b6f9f"><small>Dado</small><b>1 nota fiscal de R$ 2.400</b></div><div class="step" style="background:#2a4aa8"><small>Informação</small><b>Faturamento de março: R$ 812 mil</b></div><div class="step" style="background:var(--mg)"><small>Indicador (taxa)</small><b>Crescimento sobre fevereiro: 6,2%</b></div></div><h3 style="margin-top:18px">Resultado e esforço</h3><div class="casc"><div><small>Resultado</small>Pedidos novos por mês</div><div style="margin-left:18px"><small>Esforço</small>Orçamentos enviados por semana</div><div style="margin-left:18px"><small>Esforço</small>% de visitas com projeto 3D</div></div></div>`;
+ if(m.vis==='casc')return`<div class="pan"><h3>Desdobramento: marca de calçados</h3><div class="casc">${[['Missão','Conforto e estilo para todos no dia a dia'],['Visão','Ser a opção nº 1 de calçados casuais no Brasil'],['Estratégia','Crescimento lucrativo: vendas + produtividade'],['Tema','Experiência do cliente → atendimento'],['Iniciativa','Suporte acima das expectativas'],['Objetivo pessoal','Melhor experiência em cada atendimento'],['KPI de resultado','% de notas 9 ou 10'],['KPIs de esforço','% problema resolvido · tempo médio de resolução']].map((r,i)=>`<div style="margin-left:${Math.min(i,5)*10}px${i>5?';border-color:var(--mg)':''}"><small>${r[0]}</small>${r[1]}</div>`).join('')}</div></div>`;
+ return'';
+}
+
+function calcHTML(m){
+ const c=m.calc;return`<div class="pan" id="calc-${m.id}"><h3>Calculadora</h3><div class="fields">${c.f.map(f=>`<label>${f[1]}<input id="in-${m.id}-${f[0]}" inputmode="decimal" value="${String(f[2]).replace('.',',')}"></label>`).join('')}</div><div id="co-${m.id}"></div></div>`;
+}
+function runCalc(m){
+ const v={};let bad=false;m.calc.f.forEach(f=>{const x=num(document.getElementById(`in-${m.id}-${f[0]}`).value);if(!Number.isFinite(x))bad=true;v[f[0]]=x});
+ const box=document.getElementById('co-'+m.id);
+ if(bad){box.innerHTML='<p class="src">Preencha todos os campos com números.</p>';return}
+ const r=m.calc.run(v);
+ box.innerHTML=`<div class="outs">${r.o.map(o=>`<div class="out${o[2]?' main':''}"><span>${o[0]}</span><b>${o[1]}</b></div>`).join('')}</div>${r.r&&Number.isFinite(r.r[1])?regHTML(r.r[0],r.r[1]):''}${r.r2&&Number.isFinite(r.r2[1])?regHTML(r.r2[0],r.r2[1]):''}${m.nore?`<p class="src" style="margin-top:14px">${m.nore}</p>`:''}`;
+}
+
+function modHTML(m){
+ return`<section class="band mod" id="m-${m.id}"><div class="wrap">
+ <div class="mh"><h2>${m.t}</h2><span class="lvl">${m.lv}</span><span class="pill" id="pill-${m.id}"></span></div>
+ <div class="mg"><div class="txt">
+  <h3>O que é</h3><p>${m.oq}</p>
+  <h3>Fórmulas</h3><div class="fx">${m.fx.map(x=>`<div>${x}</div>`).join('')}</div>
+  <h3>Exemplo resolvido</h3><div class="ex"><p>${m.rs}</p></div>
+  <h3>Na prática: mercado de móveis</h3><div class="ex sp"><p>${m.sp}</p></div>
+  <h3>Como aplicar como gestor</h3><ul>${m.ap.map(a=>`<li>${a}</li>`).join('')}</ul>
+ </div><div class="side">${m.calc?calcHTML(m):visHTML(m)}</div></div>
+ <div class="quiz" id="qz-${m.id}"></div>
+ </div></section>`;
+}
+
+function renderQuiz(m,only){
+ const box=document.getElementById('qz-'+m.id);
+ const idx=only||m.qz.map((_,i)=>i);
+ const ord=idx.map(i=>shuf(m.qz[i][1].length));
+ box.innerHTML=`<h3>${only?'Refaça as que errou':'Quiz do módulo'}</h3><p class="sub">${only?'Mesmas perguntas, alternativas embaralhadas. Acertando todas, o módulo fica dominado.':'5 perguntas. Com 4 acertos (80%) o módulo fica dominado. Abaixo disso, você recebe uma revisão focada.'}</p><div class="qgrid">${idx.map((i,k)=>qHTML(`q-${m.id}-${i}`,m.qz[i][0],m.qz[i][1],ord[k])).join('')}</div><div class="act"><button id="qs-${m.id}">Corrigir</button><span class="res" id="qm-${m.id}"></span></div><div id="qr-${m.id}"></div>`;
+ document.getElementById('qs-'+m.id).onclick=()=>{
+  if(idx.some(i=>pick(`q-${m.id}-${i}`)===null)){document.getElementById('qm-'+m.id).textContent='Responda todas as perguntas.';return}
+  const wrong=idx.filter(i=>!mark(`q-${m.id}-${i}`,m.qz[i][2],m.qz[i][3]));
+  const right=idx.length-wrong.length,pct=right/idx.length*100;
+  const st=S.mods[m.id]||{tries:0,best:0};st.tries++;
+  const full=!only;if(full)st.best=Math.max(st.best,pct);
+  const pass=full?pct>=80:wrong.length===0;
+  if(pass)st.ok=true;S.mods[m.id]=st;save();renderTop();
+  document.getElementById('qm-'+m.id).textContent=`${right} de ${idx.length} (${fmt(pct,0)}%)`;
+  const R=document.getElementById('qr-'+m.id);
+  if(pass){const nx=nextMod();R.innerHTML=`<div class="rev win"><h4>Módulo dominado</h4><p>${wrong.length?'Leia a explicação da que errou e siga em frente.':'Acertou tudo.'} ${m.gen?'Quer fixar? Faça um exercício extra abaixo.':''}</p>${m.gen?xHTML(m):''}<div class="act">${nx?`<button id="nx-${m.id}">Próximo: ${nx.t}</button>`:`<button id="nx-${m.id}">Ver o caso integrador</button>`}</div></div>`;document.getElementById('nx-'+m.id).onclick=()=>{const n=nextMod();(n?$('#m-'+n.id):$('#caso')).scrollIntoView()};if(m.gen)bindX(m)}
+  else{R.innerHTML=`<div class="rev"><h4>Revisão focada</h4><p>Você precisa de ${full?'4 acertos':'acertar todas'}. Releia estes pontos:</p><ul>${wrong.map(i=>`<li>${m.qz[i][3]}</li>`).join('')}</ul>${m.recap?`<p>${m.recap}</p>`:''}${m.gen?'<p>Antes de refazer, treine com um exercício novo, com números diferentes:</p>'+xHTML(m):''}<div class="act"><button id="rt-${m.id}">Refazer as que errei</button><button class="ghost" id="ra-${m.id}">Refazer o quiz inteiro</button></div></div>`;
+   document.getElementById('rt-'+m.id).onclick=()=>{renderQuiz(m,wrong);box.scrollIntoView()};document.getElementById('ra-'+m.id).onclick=()=>{renderQuiz(m);box.scrollIntoView()};if(m.gen)bindX(m)}
+ };
+}
+const xHTML=m=>`<div class="xq" id="xq-${m.id}"></div>`;
+function bindX(m){
+ const el=document.getElementById('xq-'+m.id);const g=m.gen();
+ el.innerHTML=`<p><b>Exercício extra.</b> ${g.q}</p><div class="xrow"><input id="xi-${m.id}" inputmode="decimal" aria-label="Sua resposta"><button id="xc-${m.id}">Conferir</button><button class="ghost" id="xn-${m.id}">Outro exercício</button></div><p class="exp" id="xo-${m.id}" hidden></p>`;
+ document.getElementById('xc-'+m.id).onclick=()=>{const v=num(document.getElementById('xi-'+m.id).value),o=document.getElementById('xo-'+m.id);o.hidden=false;if(!Number.isFinite(v)){o.className='exp w';o.textContent='Digite um número.';return}const ok=Math.abs(v-g.a)<=Math.max(Math.abs(g.a)*.01,.05);o.className='exp '+(ok?'r':'w');o.textContent=(ok?'Certo. ':'Ainda não. ')+'Conta: '+g.sol};
+ document.getElementById('xn-'+m.id).onclick=()=>bindX(m);
+}
+
+function renderAll(){
+ $('#navx').innerHTML='<a href="#sinopse">Sinopse</a><a href="#diagnostico">Diagnóstico</a>'+M.map(m=>`<a href="#m-${m.id}">${m.t}</a>`).join('')+'<a href="#caso">Caso integrador</a>';
+ renderDiag();renderTop();
+}
+$('#mods').innerHTML=M.map(modHTML).join('');
+M.forEach(m=>{if(m.calc){runCalc(m);document.getElementById('calc-'+m.id).addEventListener('input',()=>runCalc(m))}renderQuiz(m)});
+renderAll();
+$('#resetAll').onclick=()=>{S={diag:null,mods:{},up:Date.now()};save();renderAll();M.forEach(m=>renderQuiz(m));$('#sinopse').scrollIntoView()};
+$('#toDiag').onclick=()=>$('#diagnostico').scrollIntoView();
+const chs=$('#chs'),cards=[...chs.querySelectorAll('.ch')],tabs=[...document.querySelectorAll('.tabs button')];
+let cur=0,ct=null;
+const goCh=i=>{i=Math.max(0,Math.min(cards.length-1,i));chs.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft});setCur(i)};
+const setCur=i=>{cur=i;tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i?'true':'false'));$('#chc').textContent=(i+1)+' de '+cards.length;$('#chPrev').disabled=i===0;$('#chNext').disabled=i===cards.length-1;const t=tabs[i];t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.offsetLeft-16})};
+chs.addEventListener('scroll',()=>{clearTimeout(ct);ct=setTimeout(()=>{const x=chs.scrollLeft;let b=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(d<bd){bd=d;b=i}});if(chs.scrollLeft+chs.clientWidth>=chs.scrollWidth-4)b=cards.length-1;if(b!==cur)setCur(b)},80)});
+tabs.forEach(t=>t.onclick=()=>goCh(+t.dataset.i));
+$('#chPrev').onclick=()=>goCh(cur-1);$('#chNext').onclick=()=>goCh(cur+1);
+chs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goCh(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();goCh(cur-1)}});
+setCur(0);
+
+}
+</script>
+</body>
+</html>
